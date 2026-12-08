@@ -5,7 +5,7 @@ const sanityClient = createClient({
     dataset: 'production',
     apiVersion: '2024-01-01',
     useCdn: false,
-    token: 'sk884XyJXAgUxYTwFq0OcDdRdi89z7CkCAXoybqSxL7xwPsX4FXiSQZt7yu74OuD31TufZA9qc7af29Jjbyl0weMxjuuyOeQmyQcZlGkHmJbXuewJUBI0NIs1I69frFEwk8QIDjZUUcbbBT3YuUbOm8fCrqQ715ZYcqCpjbMz2wLXWuJSwYf'
+    token: process.env.VITE_SANITY_API_TOKEN
 });
 
 async function run() {
