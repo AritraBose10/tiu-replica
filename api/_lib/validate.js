@@ -213,6 +213,34 @@ export const schemas = {
             source: optStr(100),
         }),
     },
+
+    // Same fields as the ExtraEdge "softiu / form-8" enquiry form it replaces.
+    enquiry: {
+        create: z.object({
+            fullName: z.string().trim().min(2).max(50).regex(/^[A-Za-z .'-]+$/, 'Use letters only'),
+            countryCode: z.string().regex(/^\d{1,3}$/).default('91'),
+            mobile: z.string().regex(/^\d{6,12}$/, 'Enter a valid mobile number'),
+            email: z.string().trim().email().max(100),
+            state: reqStr(1, 100),
+            city: reqStr(1, 100),
+            course: reqStr(1, 200),
+            agree: z.literal(true),
+            captcha: reqStr(1, 10),
+            captchaToken: reqStr(1, 200),
+            website: optStr(200), // honeypot
+            placement: optStr(100),
+            pageUrl: optStr(1000),
+            landingUrl: optStr(1000),
+            utmSource: optStr(200),
+            utmMedium: optStr(200),
+            utmCampaign: optStr(200),
+            utmTerm: optStr(200),
+            utmContent: optStr(200),
+        }).refine((d) => d.countryCode !== '91' || /^[6-9]\d{9}$/.test(d.mobile), {
+            message: 'Please enter a valid 10 digit Mobile No.',
+            path: ['mobile'],
+        }),
+    },
 };
 
 export function validate(schema, data) {

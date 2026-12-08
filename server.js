@@ -25,6 +25,7 @@ import recruitersHandler from './api/recruiters.js';
 import coursesHandler from './api/courses.js';
 import blogsHandler from './api/blogs.js';
 import pgLeadsHandler from './api/pg-leads.js';
+import enquiryHandler from './api/enquiry.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -105,6 +106,7 @@ app.all('/api/recruiters', recruitersHandler);
 app.all('/api/courses', coursesHandler);
 app.all('/api/blogs', blogsHandler);
 app.all('/api/pg-leads', pgLeadsHandler);
+app.all('/api/enquiry', enquiryHandler);
 
 // Public endpoint: powers the Techno Times feed on the /events page (no auth).
 app.get('/api/scrape-events', scrapeLimiter, async (req, res) => {

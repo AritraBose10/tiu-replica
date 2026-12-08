@@ -1,89 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowLeft, Sparkles, RotateCcw, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import EnquiryForm from './EnquiryForm';
 
-const AdmissionsFormWidget = () => {
- const [isLoading, setIsLoading] = useState(true);
- const [iframeHeight, setIframeHeight] = useState(520);
- const [iframeUrl, setIframeUrl] = useState('');
-
- useEffect(() => {
- const handleMessage = (event) => {
- if (event.data && event.data.type === 'EE_WIDGET_LOADED') setIsLoading(false);
- if (event.data && event.data.type === 'EE_WIDGET_HEIGHT') setIframeHeight(event.data.height);
- };
- window.addEventListener('message', handleMessage);
-
- const widgetCode = `<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-body { margin: 0; padding: 0; background: transparent; font-family: sans-serif; }
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
-</style>
-</head>
-<body>
-<script>
-(function(){try{var s=window.parent.location.search;if(s)history.replaceState(null,'',s);}catch(e){}})();
-<\/script>
-<div class="ee-form-widget" id="ee-form-8"></div>
-<script>
-function reportHeight(){var h=document.body.scrollHeight;window.parent.postMessage({type:'EE_WIDGET_HEIGHT',height:h},'*');}
-window.addEventListener("DOMContentLoaded",function(){
-window.ee_form_widget_baseurl="https://eeconfigstaticfiles.blob.core.windows.net/staticfiles/ee-form-widget/";
-if(!document.getElementById("__formWidgetCss")){var e=document.createElement("link");e.id="__formWidgetCss";e.rel="stylesheet";e.href=window.ee_form_widget_baseurl+"css/stylesheet.min.css";e.type="text/css";document.getElementsByTagName("head")[0].appendChild(e);}
-var t=document.createElement("script");t.type="text/javascript";
-t.onload=async function(){var w=new eeFormWidget();await w.init("softiu","form-8","ee-form-8");window.parent.postMessage({type:'EE_WIDGET_LOADED'},'*');setTimeout(reportHeight,300);setTimeout(reportHeight,1000);};
-t.src=window.ee_form_widget_baseurl+"js/eeFormWidget.min.js";document.getElementsByTagName("head")[0].appendChild(t);});
-if(window.ResizeObserver){new ResizeObserver(reportHeight).observe(document.documentElement);}
-<\/script>
-</body>
-</html>`;
-
-  try{var _qs=window.location.search,_p=new URLSearchParams(_qs);if(_p.has("utm_source")||_p.has("utm_medium")||_p.has("utm_campaign")){localStorage.setItem("stored_url",JSON.stringify({url:window.location.href,expiry:Date.now()+2592000000}));}}catch(_e){}
- const blob = new Blob([widgetCode], { type: 'text/html' });
- const url = URL.createObjectURL(blob);
- setIframeUrl(url);
-
- return () => {
- window.removeEventListener('message', handleMessage);
- URL.revokeObjectURL(url);
- };
- }, []);
-
- return (
- <div className="w-full max-w-md mx-auto bg-white rounded-3xl shadow-2xl relative flex flex-col transition-all duration-300" style={{ padding: '10px 5px', height: iframeHeight + 120 }}>
- {/* Header */}
- <div className="text-center pt-8 pb-4">
- <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-red-600 to-orange-500">Apply Now</h2>
- <p className="text-gray-500 text-sm mt-2">Fill out the quick form below to proceed.</p>
- </div>
-
- {/* Real-time Loading spinner */}
- {
- isLoading && (
- <div className="absolute inset-x-0 bottom-0 top-[120px] flex items-center justify-center z-20 bg-white/80 backdrop-blur-sm rounded-b-3xl transition-opacity duration-300">
- <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-red-500"></div>
- </div>
- )
- }
-
- {iframeUrl && (
- <iframe
- src={iframeUrl}
- title="Admissions Enquiry Form"
- className={`w-full border-0 z-10 rounded-2xl transition-opacity duration-500 ${isLoading ? 'opacity-0' : 'opacity-100'}`}
- style={{ backgroundColor: 'transparent', height: iframeHeight }}
- />
- )}
- </div>
- );
-};
 
 const questions = [
  {
@@ -402,7 +322,7 @@ const ProgramQuiz = () => {
  </div>
 
  <div className="min-h-screen relative flex items-center justify-center pt-20 pb-10">
- <AdmissionsFormWidget />
+ <div className="w-full max-w-md mx-auto px-4"><EnquiryForm placement="program-quiz" title="Apply Now" subtitle="Fill out the quick form below to proceed." /></div>
  </div>
  </motion.div>
  )}

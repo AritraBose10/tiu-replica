@@ -13,9 +13,31 @@ const WhatsAppIcon = ({ className = 'w-4 h-4' }) => (
  </svg>
 );
 
+// Conversions are reported only right after a real enquiry submission.
+// EnquiryForm sets LEAD_FLAG_KEY just before navigating here; a direct visit,
+// refresh or Back-button return finds no fresh, unreported flag and fires nothing.
+const LEAD_FLAG_KEY = 'tiu_lead_submitted_at';
+const LEAD_REPORTED_KEY = 'tiu_lead_reported_at';
+const LEAD_FLAG_MAX_AGE_MS = 10 * 60 * 1000;
+
+const claimLeadConversion = () => {
+ try {
+ const submittedAt = sessionStorage.getItem(LEAD_FLAG_KEY);
+ if (!submittedAt) return false;
+ if (Date.now() - Number(submittedAt) > LEAD_FLAG_MAX_AGE_MS) return false;
+ if (sessionStorage.getItem(LEAD_REPORTED_KEY) === submittedAt) return false;
+ sessionStorage.setItem(LEAD_REPORTED_KEY, submittedAt);
+ return true;
+ } catch {
+ return false;
+ }
+};
+
 const ThankYou = () => {
- // Inject Google Ads mapping and Conversion snippet
+ // Inject Google Ads mapping and Conversion snippet — once per real submission
  useEffect(() => {
+ if (!claimLeadConversion()) return;
+
  // --- Meta Pixel Lead Event ---
  if (typeof window.fbq === 'function') {
  window.fbq('track', 'Lead');
@@ -50,11 +72,8 @@ const ThankYou = () => {
  gtag('event', 'conversion', {'send_to': 'AW-18134909671/xmeCCIm0nqgcEOeFs8dD', 'value': 1.0, 'currency': 'INR'});
  `;
  document.head.appendChild(inlineScript);
-
- return () => {
- document.head.removeChild(tagScript);
- document.head.removeChild(inlineScript);
- };
+ // Scripts are left in place: removing them on unmount could cancel gtag.js
+ // before it loads and drop the conversion that was just queued.
  }, []);
 
  return (
