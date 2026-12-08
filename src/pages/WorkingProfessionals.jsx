@@ -414,7 +414,7 @@ const WorkingProfessionals = () => {
             <div>
               <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
                 className="text-xs text-[#FF0000] font-black tracking-widest uppercase mb-3">
-                Admissions 2026 · For Working Professionals
+                Admissions 2027 · For Working Professionals
               </motion.p>
 
               <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.7 }}
@@ -669,7 +669,7 @@ const WorkingProfessionals = () => {
           <div className="text-center mb-14">
             <span className="text-red-500 text-sm font-semibold tracking-wider uppercase">Admission Process</span>
             <h2 className="text-3xl md:text-5xl font-black text-white mt-3 mb-4">Four Simple Steps</h2>
-            <p className="text-gray-400 max-w-xl mx-auto">Admissions open for the 2026 batch — apply before seats close.</p>
+            <p className="text-gray-400 max-w-xl mx-auto">Admissions open for the 2027 batch — apply before seats close.</p>
           </div>
 
           <div className="grid md:grid-cols-4 gap-5">
@@ -757,7 +757,7 @@ const WorkingProfessionals = () => {
 
               <motion.p initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
                 className="text-gray-400 text-base md:text-lg leading-relaxed mb-6">
-                MBA, M.Tech, M.Sc and Ph.D programmes for working professionals — Admissions 2026 batch is open. Check your eligibility now, before seats close.
+                MBA, M.Tech, M.Sc and Ph.D programmes for working professionals — Admissions 2027 batch is open. Check your eligibility now, before seats close.
               </motion.p>
 
               <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }}

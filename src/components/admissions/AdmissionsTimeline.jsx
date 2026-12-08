@@ -24,7 +24,7 @@ const steps = [
  {
  id: 4,
  title: "Admission & Enrolment",
- desc: "Receive your admission offer, complete fee payment, and join one of West Bengal's top private engineering colleges for Admissions 2026.",
+ desc: "Receive your admission offer, complete fee payment, and join one of West Bengal's top private engineering colleges for Admissions 2027.",
  icon: Award,
  },
 ];

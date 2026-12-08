@@ -431,7 +431,7 @@ const About = () => {
  <h3 className="text-xl font-bold text-[#FF0000] mb-3 flex items-center gap-2">
  <Sparkles className="w-5 h-5" /> Our Mission
  </h3>
- <p className="text-gray-400 leading-relaxed">To provide accessible, high-quality education that empowers students to become innovative thinkers, responsible citizens, and global leaders through programs ranging from the best IT training Institution in Kolkata experience to internationally recognised postgraduate research.</p>
+ <p className="text-gray-400 leading-relaxed">To provide accessible, high-quality education that empowers students to become innovative thinkers, responsible citizens, and global leaders through programs ranging from undergraduate degrees at the top engineering college in Kolkata to internationally recognised postgraduate research.</p>
  </motion.div>
  <motion.div
  initial={{ opacity: 0, x: -30 }}

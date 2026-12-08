@@ -46,7 +46,7 @@ const BAR_HEIGHT = 36; // px — must match h-[36px] below
 const AnnouncementBar = () => {
   // Partner programme leads; IIT Kharagpur OCN is referenced only as a
   // micro-specialisation contributor (never as the dominant headline).
-  const items = ['Final Admission Call 2026', 'B.Tech CSE · Techno India University', '40 Years of Legacy', 'Includes IIT Kharagpur OCN Micro-Specialisation', 'Limited Seats Available', 'Counselling Helpline · 08062642222'];
+  const items = ['Final Admission Call 2027', 'B.Tech CSE · Techno India University', '40 Years of Legacy', 'Includes IIT Kharagpur OCN Micro-Specialisation', 'Limited Seats Available', 'Counselling Helpline · 08062642222'];
 
   useEffect(() => {
     document.documentElement.style.setProperty('--navbar-top', `${BAR_HEIGHT + 8}px`);
@@ -139,7 +139,7 @@ const comparisonLeft = ['Degree focused only', 'Generic academic exposure', 'Mos
 const comparisonRight = ['Degree + micro-specialisation', 'IIT Kharagpur OCN Micro-Specialisation Certificate', 'Project-based learning', 'AI-focused specializations', 'Certification-driven exposure', 'Career readiness from Day 1', 'Stronger career positioning'];
 
 const faqs = [
-  { q: 'Which B.Tech courses are available for Admissions 2026?', a: 'B.Tech CSE, B.Tech CSE in AI & ML, B.Tech CSE in Data Science and B.Tech CSE in Cloud Computing. These degrees are awarded solely by Techno India University.' },
+  { q: 'Which B.Tech courses are available for Admissions 2027?', a: 'B.Tech CSE, B.Tech CSE in AI & ML, B.Tech CSE in Data Science and B.Tech CSE in Cloud Computing. These degrees are awarded solely by Techno India University.' },
   { q: 'What is the IIT Kharagpur OCN Micro-Specialisation?', a: 'Techno India University is an onboarded partner of the IIT Kharagpur Outreach Course Network (OCN), via ProofSlate. Students of the programme can access specific IIT Kharagpur OCN micro-specialisation course(s) delivered through the Outreach Course Network, alongside their Techno India University degree.' },
   { q: 'Does the IIT Kharagpur OCN award my degree?', a: 'No. Your B.Tech degree is awarded solely by Techno India University. IIT Kharagpur does not award, co-award, accredit or endorse any Techno India University degree. IIT Kharagpur\'s involvement is limited to specific micro-specialisation course(s) delivered through its Outreach Course Network.' },
   { q: 'What certificate can I earn from the OCN?', a: 'Qualifying learners can earn an IIT Kharagpur OCN Micro-Specialisation Certificate upon successful completion. All OCN credentials are conferred at IIT Kharagpur\'s sole discretion, subject to its policies as amended from time to time.' },
@@ -150,7 +150,7 @@ const faqs = [
 
 const pageSchema = {
   '@context': 'https://schema.org', '@type': 'Course',
-  name: 'B.Tech CSE Admissions 2026 — Techno India University, School of the Future',
+  name: 'B.Tech CSE Admissions 2027 — Techno India University, School of the Future',
   description: 'B.Tech CSE degree programmes awarded solely by Techno India University. The programme includes IIT Kharagpur OCN micro-specialisation course(s) delivered through the IIT Kharagpur Outreach Course Network.',
   provider: { '@type': 'CollegeOrUniversity', name: 'Techno India University', url: 'https://www.technoindiauniversity.ai' },
 };
@@ -164,8 +164,8 @@ const IITKGPLanding = () => {
   return (
     <div className="min-h-screen bg-[#09080a] text-white overflow-x-hidden selection:bg-[#FF0000] selection:text-white">
       <SEO
-        title="B.Tech CSE Admissions 2026 | Techno India University"
-        description="B.Tech CSE degrees awarded solely by Techno India University, School of the Future. Programme includes IIT Kharagpur OCN micro-specialisation course(s) delivered through the Outreach Course Network. Admissions 2026 open."
+        title="B.Tech CSE Admissions 2027 | Techno India University"
+        description="B.Tech CSE degrees awarded solely by Techno India University, School of the Future. Programme includes IIT Kharagpur OCN micro-specialisation course(s) delivered through the Outreach Course Network. Admissions 2027 open."
       />
       <SchemaInjector schema={pageSchema} />
       <CursorGlow />
@@ -201,7 +201,7 @@ const IITKGPLanding = () => {
             {/* Kicker */}
             <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
               className="text-xs text-[#FF0000] font-black tracking-widest uppercase mb-3">
-              Final Admission Call 2026
+              Final Admission Call 2027
             </motion.p>
 
             {/* Headline — the Partner's own programme is always the headline */}
@@ -211,7 +211,7 @@ const IITKGPLanding = () => {
                   className="block text-white">B.Tech CSE</motion.span>
                 <motion.span initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.35, duration: 0.7 }}
                   className="block text-transparent bg-clip-text bg-gradient-to-r from-[#FF0000] via-orange-500 to-[#FF0000]">
-                  Admissions 2026
+                  Admissions 2027
                 </motion.span>
                 <motion.span initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.45, duration: 0.7 }}
                   className="block text-white text-2xl sm:text-3xl md:text-4xl mt-3">at Techno India University</motion.span>
@@ -579,7 +579,7 @@ const IITKGPLanding = () => {
               <motion.h2 initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 className="text-4xl md:text-5xl xl:text-6xl font-black text-white leading-[1.05] tracking-tight mb-6">
                 Secure Your B.Tech CSE Seat for{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF0000] to-[#990000]">Admissions 2026</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF0000] to-[#990000]">Admissions 2027</span>
               </motion.h2>
 
               <motion.p initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
@@ -591,7 +591,7 @@ const IITKGPLanding = () => {
                 className="flex flex-col sm:flex-row gap-3 mb-8">
                 <MotionLink to="/apply" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
                   className="inline-flex items-center justify-center gap-2 bg-[#FF0000] text-white px-8 py-4 rounded-full font-black text-sm tracking-wider uppercase shadow-[0_0_40px_rgba(255,0,0,0.25)] hover:shadow-[0_0_60px_rgba(255,0,0,0.4)] transition-shadow">
-                  Apply for Admissions 2026 <ArrowRight className="w-4 h-4" />
+                  Apply for Admissions 2027 <ArrowRight className="w-4 h-4" />
                 </MotionLink>
               </motion.div>
 

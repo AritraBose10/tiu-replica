@@ -212,17 +212,17 @@ const AdmissionsBento = () => {
  className="mb-12"
  >
  <span className="text-red-500 text-sm font-semibold tracking-wider uppercase">
- Admissions 2026
+ Admissions 2027
  </span>
  <h2 className="text-4xl md:text-6xl font-bold text-white mt-3 mb-4">
  Programs You Can{' '}
  <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-orange-500">
  Apply for
  </span>{' '}
- 2026
+ 2027
  </h2>
  <p className="text-gray-400 text-lg max-w-2xl">
- Admissions are open for the following programs for the 2026 intake across five schools.
+ Admissions are open for the following programs for the 2027 intake across five schools.
  </p>
  </motion.div>
 

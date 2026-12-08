@@ -142,7 +142,7 @@ const Home = () => {
  to="/apply"
  className="inline-flex items-center justify-center gap-2 bg-[#FF0000] text-white px-10 py-5 rounded-full font-bold text-lg hover:bg-[#CC0000] transition-all duration-300 hover:shadow-2xl hover:scale-105"
  >
- Explore Admissions 2026
+ Explore Admissions 2027
  <ArrowRight className="w-5 h-5" />
  </Link>
  <a

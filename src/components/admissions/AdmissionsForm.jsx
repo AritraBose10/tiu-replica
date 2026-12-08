@@ -38,7 +38,7 @@ const AdmissionsForm = () => {
 
  <div className="flex gap-4">
  <div className="p-4 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">
- <h4 className="text-2xl font-bold text-red-500">2026</h4>
+ <h4 className="text-2xl font-bold text-red-500">2027</h4>
  <p className="text-sm text-gray-500">Intake Open</p>
  </div>
  <div className="p-4 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">

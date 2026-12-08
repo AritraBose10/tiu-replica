@@ -38,7 +38,7 @@ const admissionsFaqs = [
  },
  {
  id: 4,
- question: 'What programs are available for 2026 intake?',
+ question: 'What programs are available for 2027 intake?',
  answer: 'We offer 29 programs across six schools Engineering & Technology, IT & Applied Sciences, Business & Management, Creative Arts & Design, Health & Allied Sciences, and School of Law. Programs include B.Tech, BCA, BBA, B.Des, B.Sc, MBA, M.Tech, M.Des, and LL.B.',
  },
  {
@@ -94,10 +94,10 @@ const admissionsFaqSchema = {
 const admissionsEventSchema = {
  "@context": "https://schema.org",
  "@type": "Event",
- "name": "School of the Future Admissions 2026",
- "description": "Admissions are now open for 2026 intake at School of the Future, Techno India University. Apply for Google Cloud & IBM-powered degree programs in AI, Data Science, Cloud Computing, Business, Design and more.",
- "startDate": "2026-01-15",
- "endDate": "2026-06-30",
+ "name": "School of the Future Admissions 2027",
+ "description": "Admissions are now open for 2027 intake at School of the Future, Techno India University. Apply for Google Cloud & IBM-powered degree programs in AI, Data Science, Cloud Computing, Business, Design and more.",
+ "startDate": "2027-01-15",
+ "endDate": "2027-06-30",
  "image": "https://www.technoindiauniversity.ai/image.png",
  "eventStatus": "https://schema.org/EventScheduled",
  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -124,7 +124,7 @@ const admissionsEventSchema = {
  "price": 0,
  "priceCurrency": "INR",
  "availability": "https://schema.org/InStock",
- "validFrom": "2026-01-15"
+ "validFrom": "2027-01-15"
  }
 };
 
@@ -161,8 +161,8 @@ const Admissions = () => {
  return (
  <div className="bg-[#020205] min-h-screen text-white">
  <SEO
- title="Admissions 2026 Open | School of the Future, TIU Kolkata"
- description="Admissions open for 2026 at Techno India University's School of the Future, the best B.Tech engineering college. Explore Google- and IBM-powered programs, strong placements, scholarships, and industry internships. Apply today."
+ title="Admissions 2027 Open | School of the Future, TIU Kolkata"
+ description="Admissions open for 2027 at Techno India University's School of the Future, the best B.Tech engineering college. Explore Google- and IBM-powered programs, strong placements, scholarships, and industry internships. Apply today."
  />
  <SchemaInjector schema={admissionsFaqSchema} />
  <SchemaInjector schema={admissionsEventSchema} />

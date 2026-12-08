@@ -10,7 +10,7 @@ const LiquidChromeText = () => {
         <div className="relative z-10">
             <h1 className="font-black tracking-tight leading-tight">
                 <span className="block text-3xl md:text-4xl lg:text-5xl text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-200 to-gray-400 drop-shadow-2xl">
-                    Admission 2026 Open for AI courses
+                    Admission 2027 Open for AI courses
                 </span>
                 <span className="block text-xl md:text-2xl lg:text-3xl text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-orange-400 to-red-600 mt-2">
                     in B.Tech CSE, BBA, BCA &amp; More under Techno India University
@@ -83,7 +83,7 @@ const AdmissionsHero = () => {
                             Your Journey to a Future-Ready Career Starts Here
                         </h2>
                         <p className="text-lg text-gray-400 max-w-xl border-l-2 border-red-600 pl-6 mb-4">
-                            Techno India University one of the best engineering colleges in Kolkata welcomes applications for the 2026 academic year. Whether you are a school-leaver exploring AI courses after 12th or a graduate seeking a top M.Tech college in Kolkata, our admissions process is designed to help you find the right program.
+                            Techno India University one of the best engineering colleges in Kolkata welcomes applications for the 2027 academic year. Whether you are a school-leaver exploring AI courses after 12th or a graduate seeking a top M.Tech college in Kolkata, our admissions process is designed to help you find the right program.
                         </p>
                         <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500 font-medium mb-8">
                             <span className="px-3 py-1 rounded-full bg-red-600/10 border border-red-600/20 text-red-400">Limited Seats</span>

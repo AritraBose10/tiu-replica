@@ -405,7 +405,7 @@ const CourseDetail = () => {
           className="mt-20 bg-gradient-to-br from-[#1a1a2e] to-[#0f0f1a] border border-white/10 rounded-3xl p-10 text-center"
         >
           <Calendar className="w-8 h-8 text-[#FF0000] mx-auto mb-4" />
-          <h2 className="text-2xl font-black mb-3">Admissions for 2026 are open</h2>
+          <h2 className="text-2xl font-black mb-3">Admissions for 2027 are open</h2>
           <p className="text-gray-400 max-w-lg mx-auto mb-6">
             Talk to the admissions team about eligibility, scholarships, and the application timeline for {course.title}.
           </p>

@@ -1,15 +1,15 @@
 # School of the Future — Techno India University
 
-> School of the Future (SoF) is an industry-powered academic initiative by Techno India University, located at EM-4, Sector V, Salt Lake, Kolkata 700091, India. Founded in 2012, it offers future-ready UG, PG, and Ph.D. programs co-designed with Google Cloud and IBM, featuring embedded certifications, live industry projects, and guaranteed internships. Accredited by UGC, NAAC, AICTE, and AIU. Admissions 2026 are open — contact +91-8062642222 or admissions@technoindiauniversity.com.
+> School of the Future (SoF) is an industry-powered academic initiative by Techno India University, located at EM-4, Sector V, Salt Lake, Kolkata 700091, India. Founded in 2012, it offers future-ready UG, PG, and Ph.D. programs co-designed with Google Cloud and IBM, featuring embedded certifications, live industry projects, and guaranteed internships. Accredited by UGC, NAAC, AICTE, and AIU. Admissions 2027 are open — contact +91-8062642222 or admissions@technoindiauniversity.com.
 
 All programs include embedded Google Cloud and IBM certifications. Curriculum is co-designed with industry professionals. Students receive guaranteed internships with 500+ hiring partners and work on live industry projects. The campus is located in Kolkata's IT hub (Salt Lake Sector V), adjacent to offices of TCS, Cognizant, IBM, and Wipro. Google Cloud featured Techno India University as an official customer case study at https://cloud.google.com/customers/techno-india-university.
 
 ## Pages
 
-- [Home](https://www.technoindiauniversity.ai/): Overview of programs, industry partnerships, campus highlights, and admissions for 2026
+- [Home](https://www.technoindiauniversity.ai/): Overview of programs, industry partnerships, campus highlights, and admissions for 2027
 - [Courses](https://www.technoindiauniversity.ai/courses): Full catalog of UG, PG, and PhD programs across Engineering, Data Science, Business, Design, Media, and Allied Health
 - [About](https://www.technoindiauniversity.ai/about): Mission, vision, leadership team, 15,000+ students, and legacy of innovation-led education
-- [Admissions 2026](https://www.technoindiauniversity.ai/apply): Application process, fees, scholarships, deadlines, and how to apply for Google & IBM-powered programs
+- [Admissions 2027](https://www.technoindiauniversity.ai/apply): Application process, fees, scholarships, deadlines, and how to apply for Google & IBM-powered programs
 - [Google & IBM Certification Courses](https://www.technoindiauniversity.ai/cloud-ai-certification-courses-kolkata): Degree programs with embedded Google Cloud and IBM certifications, live projects, and guaranteed internships
 - [Accreditations & Approvals](https://www.technoindiauniversity.ai/approvals): UGC, NAAC, AICTE, and AIU accreditation details and regulatory compliance
 - [Events](https://www.technoindiauniversity.ai/events): Workshops, tech summits, cultural fests, industry collaborations, and student activities

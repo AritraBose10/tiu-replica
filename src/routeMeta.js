@@ -23,13 +23,13 @@ export const routeMeta = {
  },
  '/apply': {
  title: 'Admission Open for AI Courses in CSE, Design, MBA & More Under Techno India University',
- description: "Admissions open for 2026 at Techno India University's School of the Future, the best B.Tech engineering college. Explore Google- and IBM-powered programs, strong placements, scholarships, and industry internships. Apply today.",
+ description: "Admissions open for 2027 at Techno India University's School of the Future, the best B.Tech engineering college. Explore Google- and IBM-powered programs, strong placements, scholarships, and industry internships. Apply today.",
  changefreq: 'weekly',
  priority: 0.9
  },
  '/cloud-ai-certification-courses-kolkata': {
  title: 'AI, Cloud & Data Science Courses in Kolkata | Google Cloud & IBM Certifications | TIU',
- description: 'Join the best AI training Institution in Kolkata. Earn Google Cloud & IBM certifications embedded in your B.Tech or BCA degree. AI/ML, Cloud Computing & Data Science courses in Kolkata. Admissions 2026.',
+ description: 'Join the top engineering college in Kolkata. Earn Google Cloud & IBM certifications embedded in your B.Tech or BCA degree. AI/ML, Cloud Computing & Data Science courses in Kolkata. Admissions 2027.',
  changefreq: 'weekly',
  priority: 0.9
  },
@@ -41,7 +41,7 @@ export const routeMeta = {
  },
  '/faq': {
  title: 'FAQs | B.Tech, AI & Engineering Admissions | Techno India University Kolkata',
- description: 'Got questions about B.Tech CSE, AI/ML, data science or cloud computing programs at Techno India University? Find answers here. Top engineering college in Kolkata. Admissions 2026.',
+ description: 'Got questions about B.Tech CSE, AI/ML, data science or cloud computing programs at Techno India University? Find answers here. Top engineering college in Kolkata. Admissions 2027.',
  changefreq: 'monthly',
  priority: 0.7
  },
@@ -76,8 +76,8 @@ export const routeMeta = {
  priority: 0.9
  },
  '/btech-admission-iit-kharagpur-collaboration': {
- title: 'B.Tech CSE Admissions 2026 | Techno India University',
- description: 'B.Tech CSE degrees awarded solely by Techno India University, School of the Future. Programme includes IIT Kharagpur OCN micro-specialisation course(s) delivered through the Outreach Course Network. Admissions 2026 open.',
+ title: 'B.Tech CSE Admissions 2027 | Techno India University',
+ description: 'B.Tech CSE degrees awarded solely by Techno India University, School of the Future. Programme includes IIT Kharagpur OCN micro-specialisation course(s) delivered through the Outreach Course Network. Admissions 2027 open.',
  changefreq: 'weekly',
  priority: 0.85
  },
@@ -88,7 +88,7 @@ export const routeMeta = {
  // generated fallback where no seoTitle is set yet).
  '/courses/btech-cse-ai-ml': {
  title: 'B.Tech CSE AI & ML Course in Kolkata | Artificial Intelligence Engineering | TIU',
- description: 'B.Tech CSE with AI & ML at Techno India University — a Google Cloud-powered artificial intelligence engineering degree in Kolkata. Live AI/ML projects, embedded certifications, 90%+ placement record. Admissions 2026 open.',
+ description: 'B.Tech CSE with AI & ML at Techno India University — a Google Cloud-powered artificial intelligence engineering degree in Kolkata. Live AI/ML projects, embedded certifications, 90%+ placement record. Admissions 2027 open.',
  changefreq: 'monthly',
  priority: 0.85
  },

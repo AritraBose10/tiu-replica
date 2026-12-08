@@ -78,7 +78,7 @@ const LeadMagnetBanner = () => {
  <div className="flex items-center gap-3 mb-2">
  <span className="text-xl">🎓</span>
  <p className="text-white font-bold text-sm leading-tight">
- FREE: AI Career<br />Guide 2026
+ FREE: AI Career<br />Guide 2027
  </p>
  </div>
  <p className="text-gray-400 text-[11px] mb-3 leading-relaxed">
@@ -151,7 +151,7 @@ const LeadMagnetBanner = () => {
  <div className="text-center mb-6">
  <span className="text-4xl mb-3 block">🎓</span>
  <h2 className="text-2xl font-bold text-white mb-2">
- AI Career Guide 2026
+ AI Career Guide 2027
  </h2>
  <p className="text-gray-400 text-sm">
  Get your free copy roles, salaries, skills &amp; learning paths

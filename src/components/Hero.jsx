@@ -273,7 +273,7 @@ const Hero = () => {
  <motion.div className="flex justify-center mb-5" variants={fadeUp}>
  <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-semibold uppercase tracking-widest">
  <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
- Admissions 2026 Now Open
+ Admissions 2027 Now Open
  </span>
  </motion.div>
 
@@ -343,7 +343,7 @@ const Hero = () => {
  to="/apply"
  className="bg-[#FF0000] text-white px-8 py-3.5 rounded-full font-bold text-sm uppercase tracking-widest hover:bg-[#CC0000] transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,0,0,0.4)] hover:scale-105"
  >
- Apply for 2026
+ Apply for 2027
  </Link>
  <Link
  to="/courses"
