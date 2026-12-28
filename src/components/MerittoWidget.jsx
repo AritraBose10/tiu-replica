@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import EnquiryForm from './EnquiryForm';
 
 // ─── Meritto (NoPaperForms) enquiry widget ───────────────────────────────────
 // Replaces the in-house EnquiryForm with Meritto's hosted widget so enquiries
@@ -96,6 +97,36 @@ const useConversionBridge = () => {
     }, []);
 };
 
+// ─── Liveness ────────────────────────────────────────────────────────────────
+// The widget renders in a cross-origin iframe, so the page cannot inspect it.
+// A working widget chats with the parent (resize and state messages); one that
+// is refused — the origin is not whitelisted in Meritto, the CDN is down, an
+// extension blocks it — loads an empty frame and says nothing. So: any message
+// from Meritto's origin means alive; silence past the timeout means dead, and we
+// fall back to the in-house EnquiryForm rather than showing an empty box.
+const LIVENESS_TIMEOUT_MS = 8000;
+
+const useWidgetLiveness = () => {
+    const [status, setStatus] = useState('pending');
+
+    useEffect(() => {
+        const onMessage = (event) => {
+            if (!isMerittoOrigin(event.origin)) return;
+            setStatus('alive');
+        };
+        window.addEventListener('message', onMessage);
+        const timer = setTimeout(() => {
+            setStatus((prev) => (prev === 'alive' ? prev : 'dead'));
+        }, LIVENESS_TIMEOUT_MS);
+        return () => {
+            window.removeEventListener('message', onMessage);
+            clearTimeout(timer);
+        };
+    }, []);
+
+    return status;
+};
+
 // ─── Inline (iframe) widget ──────────────────────────────────────────────────
 // Drop-in for <EnquiryForm />. Keeps the same props so call sites and layouts
 // are unchanged.
@@ -108,6 +139,7 @@ const MerittoWidget = ({
     height = '520px',
 }) => {
     useConversionBridge();
+    const liveness = useWidgetLiveness();
 
     useEffect(() => {
         // vemwgts.js scans for .npf_wgts when it runs. On SPA navigation the file
@@ -120,6 +152,20 @@ const MerittoWidget = ({
         document.body.appendChild(el);
         return () => el.remove();
     }, []);
+
+    // Meritto never answered — hand the visitor the in-house form so the enquiry
+    // is still captured. api/enquiry.js is untouched, so this path still works.
+    if (liveness === 'dead') {
+        return (
+            <EnquiryForm
+                placement={`${placement}-fallback`}
+                title={title}
+                subtitle={subtitle}
+                bare={bare}
+                className={className}
+            />
+        );
+    }
 
     const widget = (
         <div
