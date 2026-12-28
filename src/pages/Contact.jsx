@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { Phone, Mail, MapPin, Clock, Users, Award, Building, ChevronRight, Sparkles, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useSettings } from '../contexts/SettingsContext';
-import EnquiryForm from '../components/EnquiryForm';
+import MerittoWidget from '../components/MerittoWidget';
 
 // --- Animated Counter ---
 const AnimatedCounter = ({ end, suffix = '', label, icon: Icon }) => {
@@ -231,7 +231,7 @@ const Contact = () => {
  transition={{ duration: 0.7 }}
  className="relative"
  >
- <EnquiryForm placement="contact-page" />
+ <MerittoWidget placement="contact-page" />
  </motion.div>
 
  {/* Map + Address */}

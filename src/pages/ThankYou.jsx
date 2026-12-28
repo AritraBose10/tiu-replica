@@ -20,7 +20,28 @@ const LEAD_FLAG_KEY = 'tiu_lead_submitted_at';
 const LEAD_REPORTED_KEY = 'tiu_lead_reported_at';
 const LEAD_FLAG_MAX_AGE_MS = 10 * 60 * 1000;
 
+// The Meritto widget submits inside a cross-origin iframe, so it reports a
+// conversion one of two ways: MerittoWidget.jsx catches the widget's postMessage
+// and sets LEAD_FLAG_KEY before routing here, or — if the widget's redirect URL
+// is configured in the Meritto panel — it sends the applicant to
+// /thank-you?src=npf. Either path fires the same snippets below, once.
+const NPF_REPORTED_KEY = 'tiu_npf_reported_query';
+
+const claimMerittoRedirect = () => {
+ try {
+ const params = new URLSearchParams(window.location.search);
+ if (params.get('src') !== 'npf') return false;
+ const query = window.location.search;
+ if (sessionStorage.getItem(NPF_REPORTED_KEY) === query) return false;
+ sessionStorage.setItem(NPF_REPORTED_KEY, query);
+ return true;
+ } catch {
+ return false;
+ }
+};
+
 const claimLeadConversion = () => {
+ if (claimMerittoRedirect()) return true;
  try {
  const submittedAt = sessionStorage.getItem(LEAD_FLAG_KEY);
  if (!submittedAt) return false;

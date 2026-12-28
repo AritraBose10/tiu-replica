@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
-import EnquiryForm from './EnquiryForm';
+import MerittoWidget from './MerittoWidget';
 // Keep flyer import commented for potential restore:
 // import iitkgpFlyer from '../assets/iitkgp.webp';
 
@@ -97,7 +97,7 @@ const ExitIntentPopup = () => {
               <p className="text-gray-400 text-xs mt-1">Fill out the quick form below to proceed.</p>
             </div>
             
-            {hasShown && <EnquiryForm placement="exit-intent-popup" title={null} bare />}
+            {hasShown && <MerittoWidget placement="exit-intent-popup" title={null} bare />}
 
             {/* Original Flyer & Button commented out for potential restore:
             <img
