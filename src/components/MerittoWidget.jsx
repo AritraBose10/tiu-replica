@@ -167,13 +167,25 @@ const MerittoWidget = ({
         );
     }
 
+    // The iframe paints nothing until Meritto answers, so the container would sit
+    // empty for up to LIVENESS_TIMEOUT_MS. Overlay a spinner for that window —
+    // pointer-events-none so it never intercepts clicks meant for the widget, and
+    // it clears the moment the widget reports in.
     const widget = (
-        <div
-            className="npf_wgts w-full"
-            data-height={height}
-            data-w={MERITTO_WIDGET_ID}
-            data-placement={placement}
-        />
+        <div className="relative w-full" style={{ minHeight: height }}>
+            <div
+                className="npf_wgts w-full"
+                data-height={height}
+                data-w={MERITTO_WIDGET_ID}
+                data-placement={placement}
+            />
+            {liveness === 'pending' && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 pointer-events-none">
+                    <div className="w-8 h-8 rounded-full border-2 border-white/15 border-t-[#FF0000] animate-spin" />
+                    <p className="text-gray-500 text-xs tracking-wide">Loading enquiry form…</p>
+                </div>
+            )}
+        </div>
     );
 
     if (bare) return <div className={className}>{widget}</div>;
