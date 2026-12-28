@@ -104,7 +104,7 @@ const useConversionBridge = () => {
 // extension blocks it — loads an empty frame and says nothing. So: any message
 // from Meritto's origin means alive; silence past the timeout means dead, and we
 // fall back to the in-house EnquiryForm rather than showing an empty box.
-const LIVENESS_TIMEOUT_MS = 8000;
+const LIVENESS_TIMEOUT_MS = 4000;
 
 const useWidgetLiveness = () => {
     const [status, setStatus] = useState('pending');
