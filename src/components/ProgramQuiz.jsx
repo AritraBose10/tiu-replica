@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowLeft, Sparkles, RotateCcw, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import EnquiryForm from './EnquiryForm';
+import MerittoWidget from './MerittoWidget';
 
 
 const questions = [
@@ -322,7 +322,7 @@ const ProgramQuiz = () => {
  </div>
 
  <div className="min-h-screen relative flex items-center justify-center pt-20 pb-10">
- <div className="w-full max-w-md mx-auto px-4"><EnquiryForm placement="program-quiz" title="Apply Now" subtitle="Fill out the quick form below to proceed." /></div>
+ <div className="w-full max-w-md mx-auto px-4"><MerittoWidget placement="program-quiz" title="Apply Now" subtitle="Fill out the quick form below to proceed." /></div>
  </div>
  </motion.div>
  )}

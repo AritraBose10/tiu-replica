@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, useScroll, useTransform, useSpring, useMotionValue, useMotionTemplate } from 'framer-motion';
 import { Sparkles, ArrowRight, Globe, Zap } from 'lucide-react';
 import { useSettings } from '../../contexts/SettingsContext';
-import EnquiryForm from '../EnquiryForm';
+import MerittoWidget from '../MerittoWidget';
 
 // Premium Liquid Metal Text Effect
 const LiquidChromeText = () => {
@@ -119,7 +119,7 @@ const AdmissionsHero = () => {
 
                 {/* Right: Admissions Form Widget */}
                 <div className="relative flex justify-center w-full">
-                    <EnquiryForm placement="apply-page-hero" className="max-w-md mx-auto" />
+                    <MerittoWidget placement="apply-page-hero" className="max-w-md mx-auto" />
                 </div>
             </div>
 

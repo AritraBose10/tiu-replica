@@ -14,7 +14,7 @@ import ocnLockup from '../assets/iit-kharagpur-ocn-logo-horizontal-transparent.p
 
 // Mandatory OCN disclaimer (verbatim — PS/OCN/BRAND/2026-01 §4.1)
 import { DisclaimerPanel } from '../components/OcnDisclaimer';
-import EnquiryForm from '../components/EnquiryForm';
+import MerittoWidget from '../components/MerittoWidget';
 
 const MotionLink = motion.create(Link);
 
@@ -621,7 +621,7 @@ const IITKGPLanding = () => {
               className="relative">
               <div className="absolute -top-3 -left-3 w-8 h-8 border-t-2 border-l-2 border-[#FF0000]/30 rounded-tl-lg" />
               <div className="absolute -bottom-3 -right-3 w-8 h-8 border-b-2 border-r-2 border-[#FF0000]/30 rounded-br-lg" />
-              <EnquiryForm placement="iit-kgp-landing" />
+              <MerittoWidget placement="iit-kgp-landing" />
             </motion.div>
           </div>
         </div>

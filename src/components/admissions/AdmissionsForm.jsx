@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import EnquiryForm from '../EnquiryForm';
+import MerittoWidget from '../MerittoWidget';
 
 
 const AdmissionsForm = () => {
@@ -55,7 +55,7 @@ const AdmissionsForm = () => {
  viewport={{ once: true }}
  transition={{ duration: 0.7 }}
  >
- <EnquiryForm placement="apply-page-form" />
+ <MerittoWidget placement="apply-page-form" />
  </motion.div>
  </div>
  </section>
