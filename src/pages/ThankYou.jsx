@@ -24,13 +24,13 @@ const LEAD_FLAG_MAX_AGE_MS = 10 * 60 * 1000;
 // conversion one of two ways: MerittoWidget.jsx catches the widget's postMessage
 // and sets LEAD_FLAG_KEY before routing here, or — if the widget's redirect URL
 // is configured in the Meritto panel — it sends the applicant to
-// /thank-you?src=npf. Either path fires the same snippets below, once.
+// /thank-you?src=tiuai. Either path fires the same snippets below, once.
 const NPF_REPORTED_KEY = 'tiu_npf_reported_query';
 
 const claimMerittoRedirect = () => {
  try {
  const params = new URLSearchParams(window.location.search);
- if (params.get('src') !== 'npf') return false;
+ if (params.get('src') !== 'tiuai') return false;
  const query = window.location.search;
  if (sessionStorage.getItem(NPF_REPORTED_KEY) === query) return false;
  sessionStorage.setItem(NPF_REPORTED_KEY, query);
