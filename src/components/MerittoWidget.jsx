@@ -98,31 +98,66 @@ const useConversionBridge = () => {
 };
 
 // ─── Liveness ────────────────────────────────────────────────────────────────
-// The widget renders in a cross-origin iframe, so the page cannot inspect it.
-// A working widget chats with the parent (resize and state messages); one that
-// is refused — the origin is not whitelisted in Meritto, the CDN is down, an
-// extension blocks it — loads an empty frame and says nothing. So: any message
-// from Meritto's origin means alive; silence past the timeout means dead, and we
-// fall back to the in-house EnquiryForm rather than showing an empty box.
-const LIVENESS_TIMEOUT_MS = 4000;
+// Earlier this waited for Meritto to postMessage the parent. That was wrong:
+// the widget only speaks on submit, so a perfectly healthy widget was ruled
+// dead after a few seconds and replaced. Use the frame's own origin instead.
+//
+// A cross-origin document that actually loaded is unreadable from here, so
+// iframe.contentDocument is null. A frame Meritto refused never navigates at
+// all — it stays on the initial about:blank, which IS same-origin, so
+// contentDocument is readable. That inverts cleanly:
+//     contentDocument === null  → Meritto served the form  → alive
+//     contentDocument readable  → still about:blank         → blocked
+// Poll, because a slow connection sits on about:blank for a moment first, and
+// only call it dead once the frame is still blank at the deadline.
+const BLOCK_VERDICT_MS = 10000;
+const POLL_INTERVAL_MS = 400;
 
-const useWidgetLiveness = () => {
+const frameHasLoadedCrossOrigin = (frame) => {
+    if (!frame) return false;
+    try {
+        // null means the browser is withholding it: a real cross-origin document.
+        return frame.contentDocument === null;
+    } catch {
+        // A throw is also a cross-origin document.
+        return true;
+    }
+};
+
+const useWidgetLiveness = (containerRef) => {
     const [status, setStatus] = useState('pending');
 
     useEffect(() => {
+        let settled = false;
+        const startedAt = Date.now();
+
+        // A message from Meritto is still proof of life, it just isn't required.
         const onMessage = (event) => {
-            if (!isMerittoOrigin(event.origin)) return;
+            if (settled || !isMerittoOrigin(event.origin)) return;
+            settled = true;
             setStatus('alive');
         };
         window.addEventListener('message', onMessage);
-        const timer = setTimeout(() => {
-            setStatus((prev) => (prev === 'alive' ? prev : 'dead'));
-        }, LIVENESS_TIMEOUT_MS);
+
+        const poll = setInterval(() => {
+            if (settled) return;
+            const frame = containerRef.current?.querySelector('iframe');
+            if (frameHasLoadedCrossOrigin(frame)) {
+                settled = true;
+                setStatus('alive');
+                return;
+            }
+            if (Date.now() - startedAt >= BLOCK_VERDICT_MS) {
+                settled = true;
+                setStatus('dead');
+            }
+        }, POLL_INTERVAL_MS);
+
         return () => {
             window.removeEventListener('message', onMessage);
-            clearTimeout(timer);
+            clearInterval(poll);
         };
-    }, []);
+    }, [containerRef]);
 
     return status;
 };
@@ -138,8 +173,9 @@ const MerittoWidget = ({
     className = '',
     height = '520px',
 }) => {
+    const containerRef = useRef(null);
     useConversionBridge();
-    const liveness = useWidgetLiveness();
+    const liveness = useWidgetLiveness(containerRef);
 
     useEffect(() => {
         // vemwgts.js scans for .npf_wgts when it runs. On SPA navigation the file
@@ -172,7 +208,7 @@ const MerittoWidget = ({
     // pointer-events-none so it never intercepts clicks meant for the widget, and
     // it clears the moment the widget reports in.
     const widget = (
-        <div className="relative w-full" style={{ minHeight: height }}>
+        <div ref={containerRef} className="relative w-full" style={{ minHeight: height }}>
             <div
                 className="npf_wgts w-full"
                 data-height={height}
