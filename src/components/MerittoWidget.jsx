@@ -162,6 +162,25 @@ const useWidgetLiveness = (containerRef) => {
     return status;
 };
 
+// Meritto's widget never reports its content height (it posts no messages at
+// all), so the frame can't auto-size. A frame shorter than the form gives the
+// iframe its own scrollbar, which looks broken inside the page. Size it to the
+// taller case instead: the form stacks into one column on narrow screens, so
+// mobile needs noticeably more room than desktop.
+const MOBILE_WIDGET_HEIGHT = '820px';
+const DESKTOP_WIDGET_HEIGHT = '660px';
+const MOBILE_BREAKPOINT_PX = 768;
+
+const pickWidgetHeight = () => {
+    // Prerender has no window; assume the taller value so the first paint is
+    // never too short, then the client render corrects it before the widget
+    // script reads data-height.
+    if (typeof window === 'undefined') return MOBILE_WIDGET_HEIGHT;
+    return window.innerWidth < MOBILE_BREAKPOINT_PX
+        ? MOBILE_WIDGET_HEIGHT
+        : DESKTOP_WIDGET_HEIGHT;
+};
+
 // ─── Inline (iframe) widget ──────────────────────────────────────────────────
 // Drop-in for <EnquiryForm />. Keeps the same props so call sites and layouts
 // are unchanged.
@@ -171,9 +190,10 @@ const MerittoWidget = ({
     subtitle = 'Tell us a little about yourself and our admissions team will call you back.',
     bare = false,
     className = '',
-    height = '520px',
+    height,
 }) => {
     const containerRef = useRef(null);
+    const [resolvedHeight] = useState(() => height ?? pickWidgetHeight());
     useConversionBridge();
     const liveness = useWidgetLiveness(containerRef);
 
@@ -208,10 +228,10 @@ const MerittoWidget = ({
     // pointer-events-none so it never intercepts clicks meant for the widget, and
     // it clears the moment the widget reports in.
     const widget = (
-        <div ref={containerRef} className="relative w-full" style={{ minHeight: height }}>
+        <div ref={containerRef} className="relative w-full" style={{ minHeight: resolvedHeight }}>
             <div
                 className="npf_wgts w-full"
-                data-height={height}
+                data-height={resolvedHeight}
                 data-w={MERITTO_WIDGET_ID}
                 data-placement={placement}
             />
